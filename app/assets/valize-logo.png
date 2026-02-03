@@ -1,0 +1,2 @@
+
+${encodeBase64FromBinaryFile('valize-logo.png')}

@@ -1,0 +1,93 @@
+You are tasked with extracting structured data from completed strategic foresight worksheets. Analyze the worksheets carefully and extract all content from the filled fields. Return the data in the JSON format specified below, with each field properly populated based on the worksheet contents.
+
+If a field is empty in the original worksheet, return an empty string for that field. If information is partial or unclear, extract what is available and note any ambiguities.
+
+# Expected JSON Output Format
+
+```json
+{
+  "participant": {
+    "name": "STRING - Name of the participant (e.g., Noah Frank)"
+  },
+  "scenario_planning": {
+    "uncertainty_matrix": {
+      "uncertainty_1_condition_1": "STRING - Description of uncertainty 1, condition 1 (e.g., 'Uber becomes go-to platform')",
+      "uncertainty_1_condition_2": "STRING - Description of uncertainty 1, condition 2 (e.g., 'Uber's autonomous driving tech doesn't dominate')",
+      "uncertainty_2_condition_1": "STRING - Description of uncertainty 2, condition 1 (e.g., 'Consumers embrace autonomous vehicles fairly quickly')",
+      "uncertainty_2_condition_2": "STRING - Description of uncertainty 2, condition 2 (e.g., 'Consumers embrace autonomous vehicles very slowly')"
+    },
+    "scenarios": [
+      {
+        "number": 1,
+        "conditions": ["uncertainty_1_condition_1", "uncertainty_2_condition_1"],
+        "headline": "STRING - Headline of scenario 1 (e.g., 'Uber successfully integrates Waymo tech')",
+        "description": "STRING - Full description of scenario 1 (e.g., 'Waymo tech; Waymo provides exclusive access to Uber in exchange for revenue sharing and data access')"
+      },
+      {
+        "number": 2,
+        "conditions": ["uncertainty_1_condition_2", "uncertainty_2_condition_1"],
+        "headline": "STRING - Headline of scenario 2 (e.g., 'Waymo wins the platform war')",
+        "description": "STRING - Full description of scenario 2 (e.g., 'Waymo wins the platform war; Uber becomes one of several apps it allows on common Waymo vehicles (similar to how apps work)')"
+      },
+      {
+        "number": 3,
+        "conditions": ["uncertainty_1_condition_1", "uncertainty_2_condition_2"],
+        "headline": "STRING - Headline of scenario 3 (e.g., 'Hybrid model emerges')",
+        "description": "STRING - Full description of scenario 3 (e.g., 'Hybrid model emerges with autonomous vehicles unpredictable, high-density routes, gradual transition toward autonomy')"
+      },
+      {
+        "number": 4,
+        "conditions": ["uncertainty_1_condition_2", "uncertainty_2_condition_2"],
+        "headline": "STRING - Headline of scenario 4 (e.g., 'Partnership dissolves')",
+        "description": "STRING - Full description of scenario 4 (e.g., 'Partnership dissolves; traditional ridesharing models blend with autonomous vehicles; autonomous serves premium segments')"
+      }
+    ]
+  },
+  "scenario_analysis": {
+    "chosen_scenario": "STRING - Number of scenario chosen for further analysis (e.g., '2')",
+    "leading_indicators": [
+      {
+        "indicator": "STRING - Description of leading indicator 1",
+        "timeframe": "STRING - Timeframe before Time Zero for indicator 1"
+      },
+      {
+        "indicator": "STRING - Description of leading indicator 2",
+        "timeframe": "STRING - Timeframe before Time Zero for indicator 2"
+      }
+      // Include all indicators present in the worksheet (up to 7)
+    ]
+  },
+  "strategic_process": {
+    "reflection": "STRING - Full text of the reflection on tracking Early Warning Signals"
+  },
+  "three_layer_radar": {
+    "immediate_competitors": [
+      "STRING - Name/description of immediate competitor 1",
+      "STRING - Name/description of immediate competitor 2",
+      "STRING - Name/description of immediate competitor 3"
+    ],
+    "adjacent_players": [
+      "STRING - Name/description of adjacent player 1",
+      "STRING - Name/description of adjacent player 2",
+      "STRING - Name/description of adjacent player 3"
+    ],
+    "signals_of_change": [
+      "STRING - Description of STEEP uncertainty/signal 1",
+      "STRING - Description of STEEP uncertainty/signal 2",
+      "STRING - Description of STEEP uncertainty/signal 3",
+      "STRING - Description of STEEP uncertainty/signal 4",
+      "STRING - Description of STEEP uncertainty/signal 5"
+    ]
+  }
+}
+```
+
+# Notes
+- The worksheet shows a 2x2 scenario matrix with Uncertainty 1 as columns and Uncertainty 2 as rows
+- Each cell in the matrix contains one scenario (numbered 1-4)
+- The scenarios array uses direct references to the uncertainty conditions that create each scenario
+- STEEP stands for Social, Technological, Economic, Environmental, and Political factors
+- Time Zero refers to the moment when a scenario actually occurs
+- All text should be extracted verbatim, preserving original wording
+- If numeric values are present, include them exactly as written
+- For any field with no information, return an empty string ("")
